@@ -45,6 +45,7 @@ import { LanguageSelector } from '../components/LanguageSelector';
 import { FooterSocialLinks } from '../components/SocialLinksBar';
 import { TripAdvisorWidget } from '../components/TripAdvisorWidget';
 import { HolidayCheckWidget } from '../components/HolidayCheckWidget';
+import { TrustYouWidget } from '../components/TrustYouWidget';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface Option4AccommodationPageProps {
@@ -1313,7 +1314,7 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
             </ul>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center py-8 border-y border-slate-200 text-[11px] uppercase tracking-wider">
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-6 items-center py-8 border-y border-slate-200 text-[11px] uppercase tracking-wider">
             <div className="text-center sm:text-left text-[#596575] leading-relaxed">
               <p>KIWENGWA ROAD, PWANI MCHANGANI,</p>
               <p>NORTH EAST COAST, ZANZIBAR,</p>
@@ -1335,9 +1336,10 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
                   className="h-11 w-auto object-contain"
                 />
               </button>
-              <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5">
                 <TripAdvisorWidget variant="arch-badge" />
                 <HolidayCheckWidget variant="arch-badge" />
+                <TrustYouWidget variant="arch-badge" />
               </div>
             </div>
 

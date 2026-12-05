@@ -3,6 +3,7 @@ import { RESORT_CONTACT, RESORT_LOGO } from '../data/resortData';
 import { FooterSocialLinks } from './SocialLinksBar';
 import { TripAdvisorWidget } from './TripAdvisorWidget';
 import { HolidayCheckWidget } from './HolidayCheckWidget';
+import { TrustYouWidget } from './TrustYouWidget';
 
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -35,9 +36,10 @@ export const Footer: React.FC = () => {
             <p className="text-xs text-[#596575]">
               {t.footer.region}
             </p>
-            <div className="pt-1 flex flex-wrap items-center gap-3">
+            <div className="pt-1 flex flex-wrap sm:flex-nowrap items-center gap-2.5">
               <TripAdvisorWidget variant="light-card" />
               <HolidayCheckWidget variant="light-card" />
+              <TrustYouWidget variant="light-card" />
             </div>
           </div>
 

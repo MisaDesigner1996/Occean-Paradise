@@ -40,15 +40,12 @@ export const HolidayCheckWidget: React.FC<HolidayCheckWidgetProps> = ({
 
   const wrapperClass =
     variant === 'dark-tile'
-      ? 'inline-flex items-center justify-center bg-white rounded-sm p-1.5 shadow-2xs'
+      ? 'inline-flex items-center justify-center bg-white rounded-sm p-1.5 shadow-2xs h-[116px] w-[116px] shrink-0'
       : variant === 'light-card'
-        ? 'inline-flex items-center justify-start bg-white rounded-sm p-1.5 border border-slate-200 hover:border-[#003377] transition-colors'
-        : 'inline-flex items-center justify-center bg-white rounded-sm p-1 border border-slate-200/80 hover:border-[#003377] transition-colors';
+        ? 'inline-flex items-center justify-center bg-white rounded-sm p-1.5 border border-slate-200 hover:border-[#003377] transition-colors h-[116px] w-[116px] shrink-0'
+        : 'inline-flex items-center justify-center bg-white rounded-sm p-1.5 border border-slate-200/80 hover:border-[#003377] transition-colors h-[116px] w-[116px] shrink-0';
 
-  const imgSizeClass =
-    variant === 'dark-tile'
-      ? 'max-h-[76px] w-auto object-contain'
-      : 'max-h-[96px] w-auto object-contain';
+  const imgSizeClass = 'max-h-[100px] w-auto object-contain';
 
   return (
     <div className={`${wrapperClass} ${className}`}>

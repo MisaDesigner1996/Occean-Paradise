@@ -13,6 +13,7 @@ import { ImageWithFallback } from '../components/ImageWithFallback';
 import { FooterSocialLinks } from '../components/SocialLinksBar';
 import { TripAdvisorWidget } from '../components/TripAdvisorWidget';
 import { HolidayCheckWidget } from '../components/HolidayCheckWidget';
+import { TrustYouWidget } from '../components/TrustYouWidget';
 import {
   GALLERY_MEDIA_ITEMS,
   GalleryMediaItem,
@@ -356,22 +357,15 @@ export const Option3GalleryReviewFooter: React.FC<Option3GalleryReviewFooterProp
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6ce6f2] mb-2.5">
                   Guest Recognition
                 </h3>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
                   {/* TripAdvisor Certificate Widget */}
                   <TripAdvisorWidget variant="dark-tile" />
 
                   {/* HolidayCheck 2026 Certificate Widget */}
                   <HolidayCheckWidget variant="dark-tile" />
 
-                  {/* TrustYou Interactive Widget (opens popup on tap) */}
-                  <button
-                    type="button"
-                    onClick={() => setTrustYouOpen(true)}
-                    className="min-h-[56px] p-2.5 bg-[#00afc0] hover:bg-[#008e9c] text-white rounded-sm flex flex-col justify-between text-left transition-colors cursor-pointer"
-                  >
-                    <span className="text-[11px] font-bold tracking-tight">TrustYou</span>
-                    <span className="text-xs font-semibold tabular-nums">89 / 100 · Tap</span>
-                  </button>
+                  {/* TrustYou Official Score Widget */}
+                  <TrustYouWidget variant="dark-tile" />
                 </div>
               </div>
             </div>

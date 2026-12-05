@@ -21,6 +21,7 @@ import { ImageWithFallback } from '../components/ImageWithFallback';
 import { FooterSocialLinks } from '../components/SocialLinksBar';
 import { TripAdvisorWidget } from '../components/TripAdvisorWidget';
 import { HolidayCheckWidget } from '../components/HolidayCheckWidget';
+import { TrustYouWidget } from '../components/TrustYouWidget';
 
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -301,9 +302,10 @@ export const EditorialGalleryLocationFooter: React.FC<EditorialGalleryLocationFo
                 <p className="tabular-nums">{RESORT_CONTACT.phone}</p>
                 <p>{RESORT_CONTACT.email}</p>
               </div>
-              <div className="pt-1 flex flex-wrap items-center gap-3">
+              <div className="pt-1 flex flex-wrap sm:flex-nowrap items-center gap-2.5">
                 <TripAdvisorWidget variant="light-card" />
                 <HolidayCheckWidget variant="light-card" />
+                <TrustYouWidget variant="light-card" />
               </div>
             </div>
 

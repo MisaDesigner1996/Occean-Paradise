@@ -773,10 +773,10 @@ export const DE_DICTIONARY: SiteDictionary = {
     },
   },
   contactPage: {
-    heroTitle: 'Kontaktseite / Lage & Anfahrt',
+    heroTitle: 'Kontakt',
     heroSubtitle: 'Kiwengwa Road, Pwani Mchangani · Nordostküste, Sansibar',
     breadcrumbHome: 'Startseite',
-    breadcrumbCurrent: 'Kontaktseite / Lage & Anfahrt',
+    breadcrumbCurrent: 'Kontakt',
     introHeadline: '24/7 Insel-Gastfreundschaft, Reservierungsservice & direkte Strandlage',
     introBody:
       'Ob Sie Ihren nächsten Aufenthalt planen, einen privaten Flughafentransfer ab Sansibar (ZNZ) wünschen oder eine genaue Wegbeschreibung zu unserem Resort in Pwani Mchangani benötigen – unsere 24-Stunden-Rezeption und unser Reservierungsteam sind jederzeit für Sie da.',

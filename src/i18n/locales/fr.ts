@@ -773,10 +773,10 @@ export const FR_DICTIONARY: SiteDictionary = {
     },
   },
   contactPage: {
-    heroTitle: 'Page Contact / Nous localiser',
+    heroTitle: 'Contactez-nous',
     heroSubtitle: 'Kiwengwa Road, Pwani Mchangani · Côte Nord-Est, Zanzibar',
     breadcrumbHome: 'Accueil',
-    breadcrumbCurrent: 'Page Contact / Nous localiser',
+    breadcrumbCurrent: 'Contactez-nous',
     introHeadline: 'Hospitalité insulaire 24h/24, réservations & accès côtier direct',
     introBody:
       'Que vous planifiiez un prochain séjour, organisiez un transfert privé depuis l’aéroport de Zanzibar (ZNZ) ou recherchiez l’itinéraire vers notre refuge balnéaire à Pwani Mchangani, notre réception 24h/24 et notre équipe de réservation sont à votre écoute.',
