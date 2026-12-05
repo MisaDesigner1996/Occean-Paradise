@@ -9,6 +9,7 @@ import {
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { MenuSearchBar } from '../components/MenuSearchBar';
 import { LanguageSelector } from '../components/LanguageSelector';
+import { Option4NavDrawer } from './Option4NavDrawer';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface Option4HeroAndWelcomeProps {
@@ -355,7 +356,7 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
 
         {/* Center Hero Headline */}
         <div className="relative z-10 max-w-[1100px] mx-auto px-4 sm:px-8 py-10 text-center">
-          <h1 className="font-sans text-2xl sm:text-4xl lg:text-[42px] font-light uppercase tracking-[0.22em] text-white leading-[1.28] text-balance drop-shadow-sm">
+          <h1 className="font-sans text-2xl sm:text-4xl lg:text-[42px] font-normal uppercase tracking-[0.22em] text-white leading-[1.28] text-balance drop-shadow-sm">
             {t.hero.headline}
           </h1>
         </div>
@@ -466,7 +467,7 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
       {/* Transition Statement Strip below Hero */}
       <section className="py-12 sm:py-16 bg-[#f7fafb] text-center px-4">
         <div className="max-w-2xl mx-auto">
-          <h2 className="font-sans text-xl sm:text-2xl lg:text-[26px] font-light text-[#1f335c] leading-[1.35] tracking-[-0.01em] mb-5">
+          <h2 className="font-sans text-xl sm:text-2xl lg:text-[26px] font-normal text-[#1f335c] leading-[1.35] tracking-[-0.01em] mb-5">
             {t.hero.transitionHeading}
           </h2>
           <div className="flex items-center justify-center gap-2 mb-6" aria-hidden="true">
@@ -512,7 +513,7 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
           {/* Bottom Split: Left Welcome Copy + Right Overlapping Inset Photo */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-8 lg:-mt-28 relative z-10">
             <div className="lg:col-span-6 lg:pt-28 space-y-3.5 text-[13px] sm:text-sm font-light text-[#475569] leading-[1.75]">
-              <h2 className="font-sans text-xl sm:text-2xl font-light uppercase tracking-[0.06em] text-[#1f335c] mb-3">
+              <h2 className="font-sans text-xl sm:text-2xl font-normal uppercase tracking-[0.06em] text-[#1f335c] mb-3">
                 {t.welcome.title}
               </h2>
               <p className="font-normal text-[#1f335c]">{t.welcome.statsLine}</p>
@@ -568,78 +569,20 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
         </div>
       </section>
 
-      {/* Slide-out Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Resort Navigation"
-          className="fixed inset-0 z-50 bg-[#081523]/75 backdrop-blur-xs flex"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          <div
-            className="w-full max-w-sm bg-[#1f335c] text-white h-full overflow-y-auto p-6 flex flex-col justify-between"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div>
-              <div className="flex items-center justify-between pb-5 mb-5 border-b border-white/15">
-                <div className="bg-white px-3 py-1 rounded-sm">
-                  <img
-                    src={RESORT_LOGO}
-                    alt="Ocean Paradise Resort & Spa Zanzibar"
-                    className="h-9 w-auto object-contain"
-                  />
-                </div>
-                <button
-                  type="button"
-                  aria-label={t.common.closeMenuAria}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-11 h-11 flex items-center justify-center text-white hover:text-[#6ce6f2] cursor-pointer"
-                >
-                  <X className="w-6 h-6" />
-                </button>
-              </div>
-
-              <nav className="divide-y divide-white/10">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.id}
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      if (link.id === 'accommodation' && onOpenAccommodation) {
-                        setMobileMenuOpen(false);
-                        onOpenAccommodation();
-                      } else if (link.id === 'contact' && onOpenContact) {
-                        setMobileMenuOpen(false);
-                        onOpenContact();
-                      } else {
-                        scrollTo(link.href);
-                      }
-                    }}
-                    className="min-h-[44px] flex items-center text-xs font-normal tracking-[0.16em] uppercase hover:text-[#6ce6f2]"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-
-            <div className="pt-6 space-y-3">
-              <button
-                type="button"
-                onClick={() => scrollTo('#opt4-booking')}
-                className="w-full min-h-[44px] bg-[#00afc0] hover:bg-[#008e9c] text-white text-xs font-semibold tracking-wider uppercase rounded-xs cursor-pointer"
-              >
-                {t.common.bookYourStay}
-              </button>
-              <p className="text-xs text-white/75 text-center tabular-nums">
-                {RESORT_CONTACT.phone} · {RESORT_CONTACT.email}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Slide-out Navigation Drawer (100% matching Ocean Paradise existing teal menu) */}
+      <Option4NavDrawer
+        open={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        currentPage="home"
+        onNavigateHome={(selector) => {
+          if (selector) scrollTo(selector);
+        }}
+        onOpenAccommodation={onOpenAccommodation ? () => onOpenAccommodation() : undefined}
+        onOpenContact={onOpenContact}
+        onScrollTo={(selector) => scrollTo(selector)}
+        primaryCtaLabel={t.common.bookYourStay}
+        onPrimaryCta={() => scrollTo('#opt4-booking')}
+      />
       {/* Resort Film Video Player Modal */}
       {welcomeVideoOpen && (
         <div

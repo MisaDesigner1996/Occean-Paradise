@@ -15,7 +15,6 @@ import {
   Navigation,
   Phone,
   Send,
-  X,
 } from 'lucide-react';
 import {
   DINING_VENUES,
@@ -30,6 +29,7 @@ import { FooterSocialLinks } from '../components/SocialLinksBar';
 import { TripAdvisorWidget } from '../components/TripAdvisorWidget';
 import { HolidayCheckWidget } from '../components/HolidayCheckWidget';
 import { TrustYouWidget } from '../components/TrustYouWidget';
+import { Option4NavDrawer } from './Option4NavDrawer';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface Option4ContactPageProps {
@@ -419,7 +419,7 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
 
         {/* Center Hero Headline */}
         <div className="relative z-10 max-w-[1000px] mx-auto px-4 sm:px-8 pt-6 pb-12 sm:pb-14 text-center space-y-3">
-          <h1 className="font-sans text-2xl sm:text-4xl lg:text-[42px] font-light uppercase tracking-[0.2em] text-white leading-[1.25] text-balance drop-shadow-sm">
+          <h1 className="font-sans text-2xl sm:text-4xl lg:text-[42px] font-normal uppercase tracking-[0.2em] text-white leading-[1.25] text-balance drop-shadow-sm">
             {cp.heroTitle}
           </h1>
           <p className="text-xs sm:text-sm font-light tracking-[0.12em] uppercase text-white/90">
@@ -450,7 +450,7 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
               <span className="text-[#1f335c] font-medium">{cp.breadcrumbCurrent}</span>
             </nav>
 
-            <h2 className="font-sans text-xl sm:text-2xl lg:text-[26px] font-light text-[#1f335c] leading-[1.38] tracking-[-0.01em] mb-3.5 text-balance">
+            <h2 className="font-sans text-xl sm:text-2xl lg:text-[26px] font-normal text-[#1f335c] leading-[1.38] tracking-[-0.01em] mb-3.5 text-balance">
               {cp.introHeadline}
             </h2>
 
@@ -467,7 +467,7 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
               {/* Left Column: Complete Address, 24/7 Reception, Reservations & Transfer Details */}
               <div className="lg:col-span-5 space-y-6">
                 <div>
-                  <h2 className="font-sans text-2xl sm:text-[28px] font-light uppercase tracking-[0.08em] text-[#1f335c] mb-2">
+                  <h2 className="font-sans text-2xl sm:text-[28px] font-normal uppercase tracking-[0.08em] text-[#1f335c] mb-2">
                     {cp.detailsHeading}
                   </h2>
                   <p className="text-[13px] sm:text-sm font-light text-[#596575] leading-[1.7]">
@@ -610,7 +610,7 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
                 className="scroll-mt-20 lg:col-span-7 bg-[#f7fafb] border border-slate-200 p-6 sm:p-8 lg:p-10"
               >
                 <div className="mb-6">
-                  <h2 className="font-sans text-2xl sm:text-[28px] font-light uppercase tracking-[0.08em] text-[#1f335c] mb-2">
+                  <h2 className="font-sans text-2xl sm:text-[28px] font-normal uppercase tracking-[0.08em] text-[#1f335c] mb-2">
                     {cp.inquiryHeading}
                   </h2>
                   <p className="text-[13px] sm:text-sm font-light text-[#596575] leading-[1.7]">
@@ -626,7 +626,7 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
                         aria-hidden="true"
                       />
                       <div className="space-y-1">
-                        <h3 className="font-sans text-lg font-light uppercase tracking-[0.06em] text-[#1f335c]">
+                        <h3 className="font-sans text-lg font-normal uppercase tracking-[0.06em] text-[#1f335c]">
                           {cp.submittedTitle}
                         </h3>
                         <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
@@ -848,7 +848,7 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
           <div className="max-w-[1260px] mx-auto px-4 sm:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div className="max-w-2xl space-y-2">
-                <h2 className="font-sans text-2xl sm:text-[30px] font-light uppercase tracking-[0.12em] text-[#1f335c]">
+                <h2 className="font-sans text-2xl sm:text-[30px] font-normal uppercase tracking-[0.12em] text-[#1f335c]">
                   {cp.mapHeading}
                 </h2>
                 <p className="text-[13px] sm:text-sm font-light text-[#596575] leading-[1.7]">
@@ -1111,83 +1111,17 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
         </div>
       </footer>
 
-      {/* Slide-out Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Resort Navigation"
-          className="fixed inset-0 z-50 bg-[#081523]/75 backdrop-blur-xs flex"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          <div
-            className="w-full max-w-sm bg-[#1f335c] text-white h-full overflow-y-auto p-6 flex flex-col justify-between"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div>
-              <div className="flex items-center justify-between pb-5 mb-5 border-b border-white/15">
-                <div className="bg-white px-3 py-1 rounded-sm">
-                  <img
-                    src={RESORT_LOGO}
-                    alt="Ocean Paradise Resort & Spa Zanzibar"
-                    className="h-9 w-auto object-contain"
-                  />
-                </div>
-                <button
-                  type="button"
-                  aria-label={t.common.closeMenuAria}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-11 h-11 flex items-center justify-center text-white hover:text-[#6ce6f2] cursor-pointer"
-                >
-                  <X className="w-6 h-6" />
-                </button>
-              </div>
-
-              <nav className="divide-y divide-white/10">
-                <a
-                  href="#home"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    onNavigateHome();
-                  }}
-                  className="min-h-[44px] flex items-center text-xs font-normal tracking-[0.16em] uppercase hover:text-[#6ce6f2]"
-                >
-                  {t.common.homePage}
-                </a>
-                {navLinks.map((link) => (
-                  <a
-                    key={link.id}
-                    href={link.selector}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(link);
-                    }}
-                    className={`min-h-[44px] flex items-center text-xs font-normal tracking-[0.16em] uppercase ${
-                      link.type === 'current' ? 'text-[#6ce6f2]' : 'hover:text-[#6ce6f2]'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-
-            <div className="pt-6 space-y-3">
-              <button
-                type="button"
-                onClick={() => scrollToElement('#contact-inquiry')}
-                className="w-full min-h-[44px] bg-[#00afc0] hover:bg-[#008e9c] text-white text-xs font-semibold tracking-wider uppercase rounded-xs cursor-pointer"
-              >
-                {t.common.enquireNow}
-              </button>
-              <p className="text-xs text-white/75 text-center tabular-nums">
-                {RESORT_CONTACT.phone} · {RESORT_CONTACT.email}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Slide-out Navigation Drawer (100% matching Ocean Paradise existing teal menu) */}
+      <Option4NavDrawer
+        open={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        currentPage="contact"
+        onNavigateHome={onNavigateHome}
+        onOpenAccommodation={() => onNavigateAccommodation(null)}
+        onScrollTo={scrollToElement}
+        primaryCtaLabel={t.common.enquireNow}
+        onPrimaryCta={() => scrollToElement('#contact-inquiry')}
+      />
     </div>
   );
 };

@@ -78,7 +78,7 @@ export const Option4LocationGalleryNewsFooter: React.FC<
       <section id="opt4-gallery" className="scroll-mt-16 py-14 sm:py-20 bg-white">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
           <div className="text-center mb-8 sm:mb-10">
-            <h2 className="font-sans text-2xl sm:text-[30px] font-light uppercase tracking-[0.14em] text-[#1f335c]">
+            <h2 className="font-sans text-2xl sm:text-[30px] font-normal uppercase tracking-[0.14em] text-[#1f335c]">
               {t.gallery.title}
             </h2>
           </div>
@@ -150,7 +150,7 @@ export const Option4LocationGalleryNewsFooter: React.FC<
           </p>
 
           <div className="space-y-3">
-            <h2 className="font-sans text-xl sm:text-[26px] font-light uppercase tracking-[0.14em] text-[#1f335c]">
+            <h2 className="font-sans text-xl sm:text-[26px] font-normal uppercase tracking-[0.14em] text-[#1f335c]">
               {t.newsletter.title}
             </h2>
             <p className="text-xs font-light text-[#596575]">{t.newsletter.subtitle}</p>

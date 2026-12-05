@@ -89,6 +89,20 @@ export interface SiteDictionary {
     specialOffers: string;
     contactUs: string;
   };
+  drawerNav: {
+    home: string;
+    accommodation: string;
+    specialOffers: string;
+    resort: string;
+    servicesDirectory: string;
+    diningBars: string;
+    conferences: string;
+    healthRecreation: string;
+    weddingsHoneymoons: string;
+    aboutZanzibar: string;
+    communityProject: string;
+    contactUs: string;
+  };
   search: {
     placeholder: string;
     typeToSearch: string;

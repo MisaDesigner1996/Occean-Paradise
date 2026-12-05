@@ -46,6 +46,7 @@ import { FooterSocialLinks } from '../components/SocialLinksBar';
 import { TripAdvisorWidget } from '../components/TripAdvisorWidget';
 import { HolidayCheckWidget } from '../components/HolidayCheckWidget';
 import { TrustYouWidget } from '../components/TrustYouWidget';
+import { Option4NavDrawer } from './Option4NavDrawer';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface Option4AccommodationPageProps {
@@ -483,7 +484,7 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
 
         {/* Center Hero Headline */}
         <div className="relative z-10 max-w-[1000px] mx-auto px-4 sm:px-8 py-6 text-center space-y-3">
-          <h1 className="font-sans text-2xl sm:text-4xl lg:text-[42px] font-light uppercase tracking-[0.22em] text-white leading-[1.25] text-balance drop-shadow-sm">
+          <h1 className="font-sans text-2xl sm:text-4xl lg:text-[42px] font-normal uppercase tracking-[0.22em] text-white leading-[1.25] text-balance drop-shadow-sm">
             {t.accommodationPage.heroTitle}
           </h1>
           <p className="text-xs sm:text-sm font-light tracking-[0.12em] uppercase text-white/90">
@@ -618,7 +619,7 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
               </span>
             </nav>
 
-            <h2 className="font-sans text-xl sm:text-2xl lg:text-[26px] font-light text-[#1f335c] leading-[1.38] tracking-[-0.01em] mb-4 text-balance">
+            <h2 className="font-sans text-xl sm:text-2xl lg:text-[26px] font-normal text-[#1f335c] leading-[1.38] tracking-[-0.01em] mb-4 text-balance">
               {t.accommodationPage.introHeadline}
             </h2>
 
@@ -803,7 +804,7 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
                           <span>{localized?.view ?? room.view}</span>
                         </p>
 
-                        <h2 className="font-sans text-2xl sm:text-[28px] font-light uppercase tracking-[0.08em] text-[#1f335c] leading-tight mb-3 text-balance">
+                        <h2 className="font-sans text-2xl sm:text-[28px] font-normal uppercase tracking-[0.08em] text-[#1f335c] leading-tight mb-3 text-balance">
                           {roomName}
                         </h2>
 
@@ -945,7 +946,7 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
         <section className="py-14 sm:py-18 bg-[#f7fafb] border-y border-slate-200/70">
           <div className="max-w-[1260px] mx-auto px-4 sm:px-8">
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-              <h2 className="font-sans text-2xl sm:text-[28px] font-light uppercase tracking-[0.12em] text-[#1f335c] mb-2">
+              <h2 className="font-sans text-2xl sm:text-[28px] font-normal uppercase tracking-[0.12em] text-[#1f335c] mb-2">
                 {t.accommodationPage.amenitiesTitle}
               </h2>
               <p className="text-xs sm:text-[13px] font-light text-[#596575] leading-relaxed">
@@ -983,7 +984,7 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
           <div className="max-w-[1260px] mx-auto px-4 sm:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <h2 className="font-sans text-2xl sm:text-[28px] font-light uppercase tracking-[0.12em] text-[#1f335c] mb-1.5">
+                <h2 className="font-sans text-2xl sm:text-[28px] font-normal uppercase tracking-[0.12em] text-[#1f335c] mb-1.5">
                   {t.accommodationPage.compareTitle}
                 </h2>
                 <p className="text-xs sm:text-[13px] font-light text-[#596575]">
@@ -1128,7 +1129,7 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
                 <p className="text-[11px] font-medium text-[#00afc0] tabular-nums">
                   {localizedActiveOffer?.validity ?? activeOffer.validity}
                 </p>
-                <h3 className="font-sans text-xl sm:text-2xl font-light uppercase tracking-[0.06em] text-[#1f335c]">
+                <h3 className="font-sans text-xl sm:text-2xl font-normal uppercase tracking-[0.06em] text-[#1f335c]">
                   {localizedActiveOffer?.title ?? activeOffer.title}
                 </h3>
                 <p className="text-xs sm:text-[13px] font-light text-[#475569] leading-[1.7]">
@@ -1359,90 +1360,17 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
         </div>
       </footer>
 
-      {/* Slide-out Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Resort Navigation"
-          className="fixed inset-0 z-50 bg-[#081523]/75 backdrop-blur-xs flex"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          <div
-            className="w-full max-w-sm bg-[#1f335c] text-white h-full overflow-y-auto p-6 flex flex-col justify-between"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div>
-              <div className="flex items-center justify-between pb-5 mb-5 border-b border-white/15">
-                <div className="bg-white px-3 py-1 rounded-sm">
-                  <img
-                    src={RESORT_LOGO}
-                    alt="Ocean Paradise Resort & Spa Zanzibar"
-                    className="h-9 w-auto object-contain"
-                  />
-                </div>
-                <button
-                  type="button"
-                  aria-label={t.common.closeMenuAria}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-11 h-11 flex items-center justify-center text-white hover:text-[#6ce6f2] cursor-pointer"
-                >
-                  <X className="w-6 h-6" />
-                </button>
-              </div>
-
-              <nav className="divide-y divide-white/10">
-                <a
-                  href="#home"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    onNavigateHome();
-                  }}
-                  className="min-h-[44px] flex items-center text-xs font-normal tracking-[0.16em] uppercase hover:text-[#6ce6f2]"
-                >
-                  {t.common.homePage}
-                </a>
-                {navLinks.map((link) => (
-                  <a
-                    key={link.id}
-                    href={link.selector}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setMobileMenuOpen(false);
-                      if (link.isCurrent) {
-                        scrollToElement('#room');
-                      } else if (link.id === 'contact' && onNavigateContact) {
-                        onNavigateContact();
-                      } else {
-                        onNavigateHome(link.selector);
-                      }
-                    }}
-                    className={`min-h-[44px] flex items-center text-xs font-normal tracking-[0.16em] uppercase ${
-                      link.isCurrent ? 'text-[#6ce6f2]' : 'hover:text-[#6ce6f2]'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-
-            <div className="pt-6 space-y-3">
-              <button
-                type="button"
-                onClick={() => scrollToElement('#acc-booking')}
-                className="w-full min-h-[44px] bg-[#00afc0] hover:bg-[#008e9c] text-white text-xs font-semibold tracking-wider uppercase rounded-xs cursor-pointer"
-              >
-                {t.common.checkRoomAvailability}
-              </button>
-              <p className="text-xs text-white/75 text-center tabular-nums">
-                {RESORT_CONTACT.phone} · {RESORT_CONTACT.email}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Slide-out Navigation Drawer (100% matching Ocean Paradise existing teal menu) */}
+      <Option4NavDrawer
+        open={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        currentPage="accommodation"
+        onNavigateHome={onNavigateHome}
+        onOpenContact={onNavigateContact}
+        onScrollTo={scrollToElement}
+        primaryCtaLabel={t.common.checkRoomAvailability}
+        onPrimaryCta={() => scrollToElement('#acc-booking')}
+      />
 
       {/* Full Specifications & Gallery Modal */}
       {detailModalRoom && (() => {
@@ -1471,7 +1399,7 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
                     {localized?.roomCount ?? detailModalRoom.roomCount} ·{' '}
                     {localized?.view ?? detailModalRoom.view}
                   </p>
-                  <h3 className="font-sans text-xl sm:text-2xl font-light uppercase tracking-[0.08em] text-[#1f335c]">
+                  <h3 className="font-sans text-xl sm:text-2xl font-normal uppercase tracking-[0.08em] text-[#1f335c]">
                     {modalRoomName}
                   </h3>
                 </div>

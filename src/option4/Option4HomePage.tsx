@@ -279,7 +279,7 @@ export const Option4HomePage: React.FC<Option4HomePageProps> = ({
               </button>
             </div>
             <div className="p-6 sm:p-8 space-y-4">
-              <h3 className="font-sans font-light text-xl uppercase tracking-[0.08em] text-[#1f335c]">
+              <h3 className="font-sans font-normal text-xl uppercase tracking-[0.08em] text-[#1f335c]">
                 {t.welcome.modalTitle}
               </h3>
               <p className="text-sm sm:text-base text-[#394554] leading-relaxed">
@@ -325,7 +325,7 @@ export const Option4HomePage: React.FC<Option4HomePageProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-5 sm:p-6 border-b border-slate-200 flex items-center justify-between gap-4">
-              <h3 className="font-sans font-light text-lg sm:text-xl uppercase tracking-[0.08em] text-[#1f335c]">
+              <h3 className="font-sans font-normal text-lg sm:text-xl uppercase tracking-[0.08em] text-[#1f335c]">
                 {t.roomsSection.modalHeader}
               </h3>
               <button
@@ -369,7 +369,7 @@ export const Option4HomePage: React.FC<Option4HomePageProps> = ({
                   {localizedSelectedRoom?.roomCount ?? selectedRoom.roomCount} ·{' '}
                   {localizedSelectedRoom?.location ?? selectedRoom.location}
                 </p>
-                <h4 className="font-sans font-light tracking-[0.04em] text-2xl text-[#1f335c]">
+                <h4 className="font-sans font-normal tracking-[0.04em] text-2xl text-[#1f335c]">
                   {localizedSelectedRoom?.name ?? selectedRoom.name}
                 </h4>
                 <p className="text-sm text-[#475569] leading-relaxed">
@@ -429,7 +429,7 @@ export const Option4HomePage: React.FC<Option4HomePageProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-5 sm:p-6 border-b border-slate-200 flex items-center justify-between gap-4">
-              <h3 className="font-sans font-light text-lg sm:text-xl uppercase tracking-[0.08em] text-[#1f335c]">
+              <h3 className="font-sans font-normal text-lg sm:text-xl uppercase tracking-[0.08em] text-[#1f335c]">
                 {t.diningModal.header}
               </h3>
               <button
@@ -471,7 +471,7 @@ export const Option4HomePage: React.FC<Option4HomePageProps> = ({
                 <p className="text-xs font-medium text-[#00afc0]">
                   {localizedSelectedVenue?.tag ?? selectedVenue.tag}
                 </p>
-                <h4 className="font-sans font-light tracking-[0.04em] text-2xl text-[#1f335c]">
+                <h4 className="font-sans font-normal tracking-[0.04em] text-2xl text-[#1f335c]">
                   {localizedSelectedVenue?.name ?? selectedVenue.name}
                 </h4>
                 <p className="text-sm text-[#475569] leading-relaxed">
@@ -530,7 +530,7 @@ export const Option4HomePage: React.FC<Option4HomePageProps> = ({
               <p className="text-xs font-semibold uppercase tracking-wider text-[#00afc0] mb-1">
                 {infoModal.kicker}
               </p>
-              <h3 className="font-sans font-light tracking-[0.04em] text-2xl text-[#1f335c] mb-3">
+              <h3 className="font-sans font-normal tracking-[0.04em] text-2xl text-[#1f335c] mb-3">
                 {infoModal.title}
               </h3>
               <p className="text-sm text-[#475569] leading-relaxed mb-4">{infoModal.description}</p>
@@ -597,7 +597,7 @@ export const Option4HomePage: React.FC<Option4HomePageProps> = ({
               <p className="text-xs font-semibold text-[#00afc0] mb-1 tabular-nums">
                 {localizedActiveOffer?.validity ?? activeOffer.validity}
               </p>
-              <h3 className="font-sans font-light tracking-[0.04em] text-2xl text-[#1f335c] mb-3">
+              <h3 className="font-sans font-normal tracking-[0.04em] text-2xl text-[#1f335c] mb-3">
                 {localizedActiveOffer?.title ?? activeOffer.title}
               </h3>
               <p className="text-sm text-[#475569] leading-relaxed mb-4">

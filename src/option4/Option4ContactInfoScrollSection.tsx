@@ -56,7 +56,7 @@ export const Option4ContactInfoScrollSection: React.FC<
         {/* Top Header Row: Title & Intro on left, Horizontal Scroll Arrows on right */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div className="max-w-xl space-y-2">
-            <h2 className="font-sans text-2xl sm:text-[28px] font-light uppercase tracking-[0.08em] text-[#1f335c]">
+            <h2 className="font-sans text-2xl sm:text-[28px] font-normal uppercase tracking-[0.08em] text-[#1f335c]">
               {t.tellMeMore.title}
             </h2>
             <p className="text-[13px] sm:text-sm font-light text-[#475569] leading-[1.7]">

@@ -45,7 +45,7 @@ export const Option4ShowcaseSections: React.FC<Option4ShowcaseSectionsProps> = (
         <div className="max-w-[1320px] mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-4 space-y-4">
-              <h2 className="font-sans text-2xl sm:text-[28px] font-light uppercase tracking-[0.08em] text-[#1f335c]">
+              <h2 className="font-sans text-2xl sm:text-[28px] font-normal uppercase tracking-[0.08em] text-[#1f335c]">
                 {t.servicesSection.title}
               </h2>
               <p className="text-[13px] sm:text-sm font-light text-[#475569] leading-[1.7]">
@@ -126,7 +126,7 @@ export const Option4ShowcaseSections: React.FC<Option4ShowcaseSectionsProps> = (
             </div>
 
             <div className="lg:col-span-5 space-y-4">
-              <h2 className="font-sans text-2xl sm:text-[26px] font-light uppercase tracking-[0.08em] text-[#1f335c]">
+              <h2 className="font-sans text-2xl sm:text-[26px] font-normal uppercase tracking-[0.08em] text-[#1f335c]">
                 {t.wellness.title}
               </h2>
               <p className="text-[13px] sm:text-sm font-light text-[#475569] leading-[1.75]">
@@ -174,7 +174,7 @@ export const Option4WeddingsSection: React.FC<Option4WeddingsSectionProps> = ({
           </div>
 
           <div className="lg:col-span-5 space-y-4">
-            <h2 className="font-sans text-2xl sm:text-[26px] font-light uppercase tracking-[0.08em] text-[#1f335c]">
+            <h2 className="font-sans text-2xl sm:text-[26px] font-normal uppercase tracking-[0.08em] text-[#1f335c]">
               {t.weddings.title}
             </h2>
             <p className="text-[13px] sm:text-sm font-light text-[#475569] leading-[1.75]">
