@@ -54,6 +54,7 @@ export interface GalleryItem {
     | 'Zanzibar';
   title: string;
   image: string;
+  video?: string;
 }
 
 export const RESORT_LOGO = '/images/opr/opr-logo-new.png';
@@ -589,7 +590,13 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   { id: 'gal-a3', category: 'Accommodation', title: 'Seafront Chalet Terrace', image: '/images/opr/room-seafront.jpg' },
   { id: 'gal-p1', category: 'Swimming Pool', title: 'Lagoon Pool & Wooden Bridge', image: '/images/opr/hero-1.jpg' },
   { id: 'gal-p2', category: 'Swimming Pool', title: 'Palm-Fringed Poolside Terrace', image: '/images/opr/slide-1.jpg' },
-  { id: 'gal-b1', category: 'Beach', title: 'Pwani Mchangani White Sandy Shore', image: '/images/opr/beach-1.jpg' },
+  {
+    id: 'gal-b1',
+    category: 'Swimming Pool',
+    title: 'Aerial Resort Swimming Pool & Makuti Pavilions',
+    image: '/images/opr/hero-aerial-poster.jpg',
+    video: '/assets/aistudio/202392-918066367_tiny_b0cca69b.mp4',
+  },
   { id: 'gal-b2', category: 'Beach', title: 'Makuti Parasols Along the Reef', image: '/images/opr/beach-3.jpg' },
   { id: 'gal-b3', category: 'Beach', title: 'Morning Tide on the North East Coast', image: '/images/opr/beach-5.jpg' },
   { id: 'gal-d1', category: 'Dining', title: 'Ocean Restaurant Panoramic Terrace', image: '/images/opr/dining-ocean.jpg' },

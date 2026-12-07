@@ -678,12 +678,29 @@ export const Option4HomePage: React.FC<Option4HomePageProps> = ({
             className="max-w-4xl w-full flex flex-col items-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
-              src={currentGalleryItem.image}
-              alt={currentGalleryItem.title}
-              referrerPolicy="no-referrer"
-              className="max-h-[76vh] w-auto object-contain"
-            />
+            {currentGalleryItem.video ? (
+              <video
+                key={currentGalleryItem.video}
+                src={currentGalleryItem.video}
+                poster={currentGalleryItem.image}
+                controls
+                autoPlay
+                loop
+                playsInline
+                preload="auto"
+                aria-label={currentGalleryItem.title}
+                className="max-h-[76vh] w-auto max-w-full object-contain bg-black"
+              >
+                <source src={currentGalleryItem.video} type="video/mp4" />
+              </video>
+            ) : (
+              <img
+                src={currentGalleryItem.image}
+                alt={currentGalleryItem.title}
+                referrerPolicy="no-referrer"
+                className="max-h-[76vh] w-auto object-contain"
+              />
+            )}
             <p className="mt-3 text-sm text-white">
               <span className="text-[#6ce6f2]">
                 {t.gallery.categories[currentGalleryItem.category] ?? currentGalleryItem.category}

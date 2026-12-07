@@ -100,11 +100,27 @@ export const Option4LocationGalleryNewsFooter: React.FC<
                     aria-label={`View ${item.title}`}
                     className="w-[78vw] sm:w-[calc(50%-7px)] lg:w-[calc(25%-10.5px)] shrink-0 snap-start aspect-[4/5] overflow-hidden bg-slate-100 group block cursor-pointer"
                   >
-                    <ImageWithFallback
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
+                    {item.video ? (
+                      <video
+                        src={item.video}
+                        poster={item.image}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="auto"
+                        aria-label={item.title}
+                        className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                      >
+                        <source src={item.video} type="video/mp4" />
+                      </video>
+                    ) : (
+                      <ImageWithFallback
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    )}
                   </button>
                 );
               })}

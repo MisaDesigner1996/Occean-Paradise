@@ -147,33 +147,44 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
   };
 
   const navLinks = [
-    { id: 'resort', label: t.nav.theResort, selector: '#opt4-welcome', type: 'home' as const },
+    { id: 'home', label: t.drawerNav.home, selector: '/', type: 'homeTop' as const },
     {
       id: 'accommodation',
-      label: t.nav.accommodation,
-      selector: '#room',
+      label: t.drawerNav.accommodation,
+      selector: '/accommodation',
       type: 'accommodation' as const,
     },
-    { id: 'dining', label: t.nav.dining, selector: '#opt4-explore', type: 'home' as const },
     {
-      id: 'experiences',
-      label: t.nav.experiences,
+      id: 'offers',
+      label: t.drawerNav.specialOffers,
+      selector: '#opt4-offers-scroll',
+      type: 'home' as const,
+    },
+    { id: 'resort', label: t.drawerNav.resort, selector: '#opt4-welcome', type: 'home' as const },
+    {
+      id: 'dining',
+      label: t.drawerNav.diningBars,
       selector: '#opt4-explore',
       type: 'home' as const,
     },
     {
       id: 'zanzibar',
-      label: t.nav.exploreZanzibar,
+      label: t.drawerNav.aboutZanzibar,
       selector: '#opt4-about-scroll',
       type: 'home' as const,
     },
     {
-      id: 'offers',
-      label: t.nav.specialOffers,
-      selector: '#opt4-offers-scroll',
+      id: 'community',
+      label: t.drawerNav.communityProject,
+      selector: '#opt4-contact-info-scroll',
       type: 'home' as const,
     },
-    { id: 'contact', label: t.nav.contactUs, selector: '#contact-details', type: 'current' as const },
+    {
+      id: 'contact',
+      label: t.drawerNav.contactUs,
+      selector: '/contact',
+      type: 'current' as const,
+    },
   ];
 
   const handleNavClick = (link: (typeof navLinks)[number]) => {
@@ -182,6 +193,8 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
       scrollToElement('#contact-details');
     } else if (link.type === 'accommodation') {
       onNavigateAccommodation(null);
+    } else if (link.type === 'homeTop') {
+      onNavigateHome();
     } else {
       onNavigateHome(link.selector);
     }
@@ -380,7 +393,7 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
           {/* Centered Uppercase Nav Row */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center justify-center gap-5 xl:gap-7 px-6 py-2.5 text-[10px] xl:text-[11px] font-normal tracking-[0.14em] xl:tracking-[0.16em] text-white/95"
+            className="flex items-center justify-start lg:justify-center gap-4 lg:gap-3.5 xl:gap-5 px-4 py-2.5 overflow-x-auto no-scrollbar text-[10px] xl:text-[11px] font-normal uppercase tracking-[0.11em] xl:tracking-[0.14em] text-white/95"
           >
             {navLinks.map((link) => (
               <a
@@ -400,20 +413,22 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
                 {link.label}
               </a>
             ))}
-            <MenuSearchBar
-              layout="option4"
-              variant="dark"
-              onBeforeNavigate={(item) => {
-                setMobileMenuOpen(false);
-                if (item.key === 'accommodation') {
-                  onNavigateAccommodation(null);
-                } else if (item.key === 'location') {
-                  scrollToElement('#locate-us');
-                } else {
-                  onNavigateHome(item.selector);
-                }
-              }}
-            />
+            <div className="hidden lg:block shrink-0">
+              <MenuSearchBar
+                layout="option4"
+                variant="dark"
+                onBeforeNavigate={(item) => {
+                  setMobileMenuOpen(false);
+                  if (item.key === 'accommodation') {
+                    onNavigateAccommodation(null);
+                  } else if (item.key === 'location') {
+                    scrollToElement('#locate-us');
+                  } else {
+                    onNavigateHome(item.selector);
+                  }
+                }}
+              />
+            </div>
           </nav>
         </header>
 

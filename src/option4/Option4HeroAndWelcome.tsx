@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ExternalLink, Mail, MapPin, Menu, Pause, Phone, Play, X } from 'lucide-react';
 import {
-  HERO_SLIDES,
   RESORT_CONTACT,
   RESORT_LOGO,
   buildOfficialBookingUrl,
@@ -48,6 +47,18 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const vid = heroVideoRef.current;
+    if (!vid) return;
+    vid.muted = true;
+    const playPromise = vid.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        setHeroVideoPaused(true);
+      });
+    }
   }, []);
 
   useEffect(() => {
@@ -110,13 +121,14 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
   };
 
   const navLinks = [
-    { id: 'resort', label: t.nav.theResort, href: '#opt4-welcome' },
-    { id: 'accommodation', label: t.nav.accommodation, href: '#opt4-highlights' },
-    { id: 'dining', label: t.nav.dining, href: '#opt4-explore' },
-    { id: 'experiences', label: t.nav.experiences, href: '#opt4-explore' },
-    { id: 'zanzibar', label: t.nav.exploreZanzibar, href: '#opt4-about-scroll' },
-    { id: 'offers', label: t.nav.specialOffers, href: '#opt4-offers-scroll' },
-    { id: 'contact', label: t.nav.contactUs, href: '#opt4-location' },
+    { id: 'home', label: t.drawerNav.home, href: '/', isCurrent: true },
+    { id: 'accommodation', label: t.drawerNav.accommodation, href: '/accommodation', isCurrent: false },
+    { id: 'offers', label: t.drawerNav.specialOffers, href: '#opt4-offers-scroll', isCurrent: false },
+    { id: 'resort', label: t.drawerNav.resort, href: '#opt4-welcome', isCurrent: false },
+    { id: 'dining', label: t.drawerNav.diningBars, href: '#opt4-explore', isCurrent: false },
+    { id: 'zanzibar', label: t.drawerNav.aboutZanzibar, href: '#opt4-about-scroll', isCurrent: false },
+    { id: 'community', label: t.drawerNav.communityProject, href: '#opt4-contact-info-scroll', isCurrent: false },
+    { id: 'contact', label: t.drawerNav.contactUs, href: '/contact', isCurrent: false },
   ];
 
   return (
@@ -128,16 +140,18 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
       >
         <video
           ref={heroVideoRef}
-          src="/videos/opr-hero.mp4"
-          poster={HERO_SLIDES[0].image}
+          src="/assets/aistudio/202392-918066367_tiny_b0cca69b.mp4"
+          poster="/images/opr/hero-aerial-poster.jpg"
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
-          aria-label={HERO_SLIDES[0].alt}
+          preload="auto"
+          aria-label="Aerial view of the Ocean Paradise Resort & Spa Zanzibar swimming pool, beachfront gardens, and makuti umbrellas"
           className="absolute inset-0 w-full h-full object-cover object-center"
-        />
+        >
+          <source src="/assets/aistudio/202392-918066367_tiny_b0cca69b.mp4" type="video/mp4" />
+        </video>
         <div
           className="absolute inset-0 bg-gradient-to-b from-[#0a162b]/70 via-[#0a162b]/30 to-[#0a162b]/75 pointer-events-none"
           aria-hidden="true"
@@ -146,7 +160,7 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
           type="button"
           onClick={toggleHeroVideo}
           aria-label={heroVideoPaused ? 'Play hero background video' : 'Pause hero background video'}
-          className="absolute top-[74px] lg:top-[108px] right-4 sm:right-8 z-20 w-10 h-10 rounded-full bg-[#09152b]/55 hover:bg-[#00afc0] text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-[116px] lg:top-[108px] right-4 sm:right-8 z-20 w-10 h-10 rounded-full bg-[#09152b]/55 hover:bg-[#00afc0] text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
         >
           {heroVideoPaused ? <Play className="w-4 h-4 ml-0.5" /> : <Pause className="w-4 h-4" />}
         </button>
@@ -315,18 +329,21 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
             </div>
           </div>
 
-          {/* Centered Uppercase Nav Row + Search Icon (Desktop) */}
+          {/* Centered Uppercase Nav Row + Search Icon */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center justify-center gap-5 xl:gap-7 px-6 py-2.5 text-[10px] xl:text-[11px] font-normal tracking-[0.14em] xl:tracking-[0.16em] text-white/95"
+            className="flex items-center justify-start lg:justify-center gap-4 lg:gap-3.5 xl:gap-5 px-4 py-2.5 overflow-x-auto no-scrollbar text-[10px] xl:text-[11px] font-normal uppercase tracking-[0.11em] xl:tracking-[0.14em] text-white/95"
           >
             {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={link.href}
+                aria-current={link.isCurrent ? 'page' : undefined}
                 onClick={(e) => {
                   e.preventDefault();
-                  if (link.id === 'accommodation' && onOpenAccommodation) {
+                  if (link.id === 'home') {
+                    scrollTo('#opt4-hero');
+                  } else if (link.id === 'accommodation' && onOpenAccommodation) {
                     onOpenAccommodation();
                   } else if (link.id === 'contact' && onOpenContact) {
                     onOpenContact();
@@ -334,23 +351,29 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
                     scrollTo(link.href);
                   }
                 }}
-                className="whitespace-nowrap shrink-0 hover:text-[#6ce6f2] transition-colors py-1"
+                className={`whitespace-nowrap shrink-0 py-1 transition-colors ${
+                  link.isCurrent
+                    ? 'text-[#6ce6f2] border-b border-[#6ce6f2]'
+                    : 'hover:text-[#6ce6f2]'
+                }`}
               >
                 {link.label}
               </a>
             ))}
-            <MenuSearchBar
-              layout="option4"
-              variant="dark"
-              onBeforeNavigate={(item) => {
-                handleBeforeSearchNavigate();
-                if (item.key === 'accommodation' && onOpenAccommodation) {
-                  onOpenAccommodation();
-                } else if (item.key === 'location' && onOpenContact) {
-                  onOpenContact();
-                }
-              }}
-            />
+            <div className="hidden lg:block shrink-0">
+              <MenuSearchBar
+                layout="option4"
+                variant="dark"
+                onBeforeNavigate={(item) => {
+                  handleBeforeSearchNavigate();
+                  if (item.key === 'accommodation' && onOpenAccommodation) {
+                    onOpenAccommodation();
+                  } else if (item.key === 'location' && onOpenContact) {
+                    onOpenContact();
+                  }
+                }}
+              />
+            </div>
           </nav>
         </header>
 
@@ -546,11 +569,19 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
                 aria-label={t.hero.resortFilmTitle}
                 className="group relative block aspect-[3/4] max-w-[260px] w-full mx-auto lg:mx-0 overflow-hidden shadow-xl bg-[#132645] cursor-pointer text-left"
               >
-                <ImageWithFallback
-                  src="/images/opr/hero-2.jpg"
-                  alt="White sandy beach lined with coconut palms and traditional makuti sun umbrellas at Ocean Paradise Zanzibar"
+                <video
+                  src="/assets/aistudio/202392-918066367_tiny_b0cca69b.mp4"
+                  poster="/images/opr/hero-aerial-poster.jpg"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-label="Aerial view of Ocean Paradise Resort & Spa Zanzibar swimming pool and makuti umbrellas"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                >
+                  <source src="/assets/aistudio/202392-918066367_tiny_b0cca69b.mp4" type="video/mp4" />
+                </video>
                 <div
                   className="absolute inset-0 bg-gradient-to-t from-[#09152b]/65 via-[#09152b]/20 to-transparent"
                   aria-hidden="true"
@@ -611,13 +642,17 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
             </div>
             <div className="aspect-video bg-black">
               <video
-                src="/videos/opr-resort-film.mp4"
-                poster="/images/opr/hero-2.jpg"
+                src="/assets/aistudio/202392-918066367_tiny_b0cca69b.mp4"
+                poster="/images/opr/hero-aerial-poster.jpg"
                 controls
                 autoPlay
+                loop
                 playsInline
+                preload="auto"
                 className="w-full h-full object-contain"
-              />
+              >
+                <source src="/assets/aistudio/202392-918066367_tiny_b0cca69b.mp4" type="video/mp4" />
+              </video>
             </div>
             <div className="px-4 sm:px-5 py-3 flex items-center justify-between text-xs text-white/75 bg-[#09152b]">
               <span>Pwani Mchangani · {t.footer.region}</span>

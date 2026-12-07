@@ -78,16 +78,18 @@ export const Option3Hero: React.FC<Option3HeroProps> = ({ lang }) => {
       <div className="relative w-full h-[46vh] min-h-[300px] sm:h-[58vh] lg:h-[74vh] lg:min-h-[520px] lg:max-h-[720px] overflow-hidden">
         <video
           ref={videoRef}
-          src="/videos/opr-hero.mp4"
-          poster="/images/opr/hero-1.jpg"
+          src="/assets/aistudio/202392-918066367_tiny_b0cca69b.mp4"
+          poster="/images/opr/hero-aerial-poster.jpg"
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
-          aria-label="Ocean Paradise Resort & Spa Zanzibar swimming pool, beachfront palms, and Indian Ocean"
+          preload="auto"
+          aria-label="Aerial view of Ocean Paradise Resort & Spa Zanzibar swimming pool and makuti umbrellas"
           className="absolute inset-0 w-full h-full object-cover object-center"
-        />
+        >
+          <source src="/assets/aistudio/202392-918066367_tiny_b0cca69b.mp4" type="video/mp4" />
+        </video>
 
         {/* Measured contrast scrim */}
         <div

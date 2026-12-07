@@ -71,15 +71,15 @@ export const TrustYouWidget: React.FC<TrustYouWidgetProps> = ({
 
   const wrapperClass =
     variant === 'dark-tile'
-      ? 'relative inline-flex items-center justify-center bg-white rounded-sm p-1 shadow-2xs overflow-hidden h-[116px] w-[138px] shrink-0 group'
+      ? 'relative inline-flex items-center justify-center bg-white rounded-sm p-1.5 shadow-2xs overflow-hidden w-[112px] h-[96px] sm:w-[128px] sm:h-[108px] shrink-0 group'
       : variant === 'light-card'
-        ? 'relative inline-flex items-center justify-center bg-white rounded-sm p-1 border border-slate-200 hover:border-[#00afc0] transition-colors overflow-hidden h-[116px] w-[138px] shrink-0 group'
-        : 'relative inline-flex items-center justify-center bg-white rounded-sm p-1 border border-slate-200/80 hover:border-[#00afc0] transition-colors overflow-hidden h-[116px] w-[138px] shrink-0 group';
+        ? 'relative inline-flex items-center justify-center bg-white rounded-sm p-1.5 border border-slate-200 hover:border-[#00afc0] transition-colors overflow-hidden w-[112px] h-[96px] sm:w-[128px] sm:h-[108px] shrink-0 group'
+        : 'relative inline-flex items-center justify-center bg-white rounded-sm p-1.5 border border-slate-200/80 hover:border-[#00afc0] transition-colors overflow-hidden w-[112px] h-[96px] sm:w-[128px] sm:h-[108px] shrink-0 group';
 
   return (
     <>
       <div className={`${wrapperClass} ${className}`}>
-        <div className="w-[130px] h-[108px] overflow-hidden">
+        <div className="w-[100px] h-[84px] sm:w-[116px] sm:h-[96px] overflow-hidden flex items-center justify-center">
           <iframe
             title="TrustYou Verified Guest Review Score — Ocean Paradise Resort & Spa Zanzibar"
             src={TRUSTYOU_WIDGET_SRC}
@@ -87,7 +87,7 @@ export const TrustYouWidget: React.FC<TrustYouWidgetProps> = ({
             height={144}
             width={170}
             loading="lazy"
-            className="border-0 block w-[170px] h-[144px] origin-top-left scale-[0.76] pointer-events-none"
+            className="border-0 block w-[170px] h-[144px] shrink-0 scale-[0.58] sm:scale-[0.665] pointer-events-none"
           />
         </div>
 

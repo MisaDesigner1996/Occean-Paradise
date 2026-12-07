@@ -230,13 +230,14 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
   };
 
   const navLinks = [
-    { id: 'resort', label: t.nav.theResort, selector: '#opt4-welcome', isCurrent: false },
-    { id: 'accommodation', label: t.nav.accommodation, selector: '#room', isCurrent: true },
-    { id: 'dining', label: t.nav.dining, selector: '#opt4-explore', isCurrent: false },
-    { id: 'experiences', label: t.nav.experiences, selector: '#opt4-explore', isCurrent: false },
-    { id: 'zanzibar', label: t.nav.exploreZanzibar, selector: '#opt4-about-scroll', isCurrent: false },
-    { id: 'offers', label: t.nav.specialOffers, selector: '#opt4-offers-scroll', isCurrent: false },
-    { id: 'contact', label: t.nav.contactUs, selector: '#opt4-location', isCurrent: false },
+    { id: 'home', label: t.drawerNav.home, selector: '/', isCurrent: false },
+    { id: 'accommodation', label: t.drawerNav.accommodation, selector: '/accommodation', isCurrent: true },
+    { id: 'offers', label: t.drawerNav.specialOffers, selector: '#opt4-offers-scroll', isCurrent: false },
+    { id: 'resort', label: t.drawerNav.resort, selector: '#opt4-welcome', isCurrent: false },
+    { id: 'dining', label: t.drawerNav.diningBars, selector: '#opt4-explore', isCurrent: false },
+    { id: 'zanzibar', label: t.drawerNav.aboutZanzibar, selector: '#opt4-about-scroll', isCurrent: false },
+    { id: 'community', label: t.drawerNav.communityProject, selector: '#opt4-contact-info-scroll', isCurrent: false },
+    { id: 'contact', label: t.drawerNav.contactUs, selector: '/contact', isCurrent: false },
   ];
 
   const activeOffer = SPECIAL_OFFERS[activeOfferIdx] ?? SPECIAL_OFFERS[0];
@@ -439,7 +440,7 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
           {/* Centered Uppercase Nav Row */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center justify-center gap-5 xl:gap-7 px-6 py-2.5 text-[10px] xl:text-[11px] font-normal tracking-[0.14em] xl:tracking-[0.16em] text-white/95"
+            className="flex items-center justify-start lg:justify-center gap-4 lg:gap-3.5 xl:gap-5 px-4 py-2.5 overflow-x-auto no-scrollbar text-[10px] xl:text-[11px] font-normal uppercase tracking-[0.11em] xl:tracking-[0.14em] text-white/95"
           >
             {navLinks.map((link) => (
               <a
@@ -450,6 +451,8 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
                   e.preventDefault();
                   if (link.isCurrent) {
                     scrollToElement('#room');
+                  } else if (link.id === 'home') {
+                    onNavigateHome();
                   } else if (link.id === 'contact' && onNavigateContact) {
                     onNavigateContact();
                   } else {
@@ -465,20 +468,22 @@ export const Option4AccommodationPage: React.FC<Option4AccommodationPageProps> =
                 {link.label}
               </a>
             ))}
-            <MenuSearchBar
-              layout="option4"
-              variant="dark"
-              onBeforeNavigate={(item) => {
-                setMobileMenuOpen(false);
-                if (item.key === 'location' && onNavigateContact) {
-                  onNavigateContact();
-                } else if (item.key !== 'accommodation') {
-                  onNavigateHome(item.selector);
-                } else {
-                  scrollToElement('#room');
-                }
-              }}
-            />
+            <div className="hidden lg:block shrink-0">
+              <MenuSearchBar
+                layout="option4"
+                variant="dark"
+                onBeforeNavigate={(item) => {
+                  setMobileMenuOpen(false);
+                  if (item.key === 'location' && onNavigateContact) {
+                    onNavigateContact();
+                  } else if (item.key !== 'accommodation') {
+                    onNavigateHome(item.selector);
+                  } else {
+                    scrollToElement('#room');
+                  }
+                }}
+              />
+            </div>
           </nav>
         </header>
 

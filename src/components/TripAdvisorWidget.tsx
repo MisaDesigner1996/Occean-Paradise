@@ -63,6 +63,13 @@ export const TripAdvisorWidget: React.FC<TripAdvisorWidgetProps> = ({
     };
   }, []);
 
+  const wrapperClass =
+    variant === 'dark-tile'
+      ? 'inline-flex items-center justify-center bg-white rounded-sm p-1.5 shadow-2xs overflow-hidden w-[112px] h-[96px] sm:w-[128px] sm:h-[108px] shrink-0'
+      : variant === 'light-card'
+        ? 'inline-flex items-center justify-center bg-white rounded-sm p-1.5 border border-slate-200 hover:border-[#00AA6C] transition-colors overflow-hidden w-[112px] h-[96px] sm:w-[128px] sm:h-[108px] shrink-0'
+        : 'inline-flex items-center justify-center bg-white rounded-sm p-1.5 border border-slate-200/80 hover:border-[#00AA6C] transition-colors overflow-hidden w-[112px] h-[96px] sm:w-[128px] sm:h-[108px] shrink-0';
+
   if (imgFailed) {
     return (
       <a
@@ -70,46 +77,37 @@ export const TripAdvisorWidget: React.FC<TripAdvisorWidgetProps> = ({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`TripAdvisor ${ta.certificateTitle} — ${ta.ratingText}`}
-        className={`inline-flex items-center gap-2.5 px-3 py-2 bg-white border border-slate-200 hover:border-[#00AA6C] rounded-sm text-left transition-colors ${className}`}
+        className={`${wrapperClass} flex-col gap-1 text-center ${className}`}
       >
-        <TripAdvisorOwlMark className="w-8 h-8 shrink-0" />
-        <div className="min-w-0">
-          <p className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#00AA6C]">
-            <Award className="w-3 h-3 shrink-0" aria-hidden="true" />
-            <span>{ta.certificateTitle}</span>
-          </p>
-          <p className="text-[11px] font-semibold text-[#1f335c]">
-            TripAdvisor · {ta.awardLabel}
-          </p>
-        </div>
+        <TripAdvisorOwlMark className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
+        <p className="inline-flex items-center justify-center gap-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#00AA6C] leading-tight">
+          <Award className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+          <span>{ta.certificateTitle}</span>
+        </p>
+        <p className="text-[10px] font-semibold text-[#1f335c] leading-tight">
+          TripAdvisor
+        </p>
       </a>
     );
   }
 
-  const wrapperClass =
-    variant === 'dark-tile'
-      ? 'inline-flex items-center justify-center bg-white rounded-sm p-1.5 shadow-2xs h-[116px] w-[96px] shrink-0'
-      : variant === 'light-card'
-        ? 'inline-flex items-center justify-center bg-white rounded-sm p-1.5 border border-slate-200 hover:border-[#00AA6C] transition-colors h-[116px] w-[96px] shrink-0'
-        : 'inline-flex items-center justify-center bg-white rounded-sm p-1.5 border border-slate-200/80 hover:border-[#00AA6C] transition-colors h-[116px] w-[96px] shrink-0';
-
-  const imgSizeClass = 'max-h-[100px] w-auto object-contain';
+  const imgSizeClass = 'max-h-[82px] sm:max-h-[92px] max-w-[96px] sm:max-w-[112px] w-auto h-auto object-contain';
 
   return (
     <div className={`${wrapperClass} ${className}`}>
       <div
         ref={containerRef}
         id="TA_certificateOfExcellence109"
-        className="TA_certificateOfExcellence"
+        className="TA_certificateOfExcellence !w-full !h-full !max-w-full !max-h-full !min-w-0 !min-h-0 !m-0 !p-0 !border-0 !bg-transparent flex items-center justify-center overflow-hidden [&_*]:!max-w-full [&_*]:!max-h-full [&_div]:!w-full [&_div]:!h-full [&_div]:!m-0 [&_div]:!p-0 [&_div]:!border-0 [&_div]:!bg-transparent [&_div]:!flex [&_div]:!items-center [&_div]:!justify-center [&_ul]:!m-0 [&_ul]:!p-0 [&_ul]:!list-none [&_li]:!m-0 [&_li]:!p-0 [&_img]:!max-h-[82px] sm:[&_img]:!max-h-[92px] [&_img]:!max-w-[96px] sm:[&_img]:!max-w-[112px] [&_img]:!w-auto [&_img]:!h-auto [&_img]:!object-contain"
       >
-        <ul id="IjxuHQoHlV" className="TA_links Rf4ddqs2w list-none m-0 p-0">
-          <li id="2Kglcb" className="U48wPIxQUd3 m-0 p-0">
+        <ul id="IjxuHQoHlV" className="TA_links Rf4ddqs2w list-none !m-0 !p-0 flex items-center justify-center">
+          <li id="2Kglcb" className="U48wPIxQUd3 !m-0 !p-0 flex items-center justify-center">
             <a
               target="_blank"
               rel="noopener noreferrer"
               href={RESORT_CONTACT.tripadvisorUrl}
               aria-label={`TripAdvisor ${ta.certificateTitle}`}
-              className="inline-block"
+              className="inline-flex items-center justify-center"
             >
               <img
                 src={TRIPADVISOR_WIDGET_IMG}
